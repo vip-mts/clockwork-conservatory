@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockwork Conservatory — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="gear" aria-hidden="true">⚙</div>
+      <div>
+        <h1>The Clockwork Conservatory</h1>
+        <p id="tagline">Two pictures, twelve quiet changes. Find every one.</p>
+      </div>
+    </div>
+    <div id="hud" role="status" aria-live="polite">
+      <div class="chip"><span class="chip-label">Level</span><strong id="hud-level">1 · Dawn Glasshouse</strong></div>
+      <div class="chip accent"><span class="chip-label">Found</span><strong id="hud-found">0 / 12</strong></div>
+      <div class="chip accent"><span class="chip-label">Remaining</span><strong id="hud-remaining">12</strong></div>
+      <div class="chip"><span class="chip-label">Time</span><strong id="hud-time">0:00</strong></div>
+      <div class="chip"><span class="chip-label">Score</span><strong id="hud-score">0</strong></div>
+      <div class="chip"><span class="chip-label">Mistakes</span><strong id="hud-mistakes">0</strong></div>
+    </div>
+  </header>
+
+  <nav id="levels" aria-label="Choose a scene">
+    <button class="level-btn" data-level="0">🌿 1 · Dawn Glasshouse</button>
+    <button class="level-btn" data-level="1">⚓ 2 · Night Harbor Market</button>
+    <button class="level-btn" data-level="2">🔭 3 · Dusk Observatory</button>
+    <span id="level-stars" title="Scenes completed"></span>
+  </nav>
+
+  <section id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag">Original</span><span class="panel-sub">click a change here…</span></figcaption>
+      <canvas id="panel-a" width="760" height="560" tabindex="0" aria-label="Original picture. Use arrow keys to move the reticle and Enter to mark a difference."></canvas>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>≠</span></div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag alt">Altered</span><span class="panel-sub">…or here</span></figcaption>
+      <canvas id="panel-b" width="760" height="560" tabindex="0" aria-label="Altered picture. Use arrow keys to move the reticle and Enter to mark a difference."></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <div id="overlay-badge">★</div>
+        <h2 id="overlay-title">Scene complete!</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-stats"></div>
+        <button id="overlay-next">Next scene →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="controls">
+    <div id="progress" aria-label="Differences found">
+      <span id="progress-label">Differences</span>
+      <div id="dots"></div>
+      <span id="found-names">Nothing found yet — look closely at colours, counts and small objects.</span>
+    </div>
+    <div id="buttons">
+      <button id="btn-hint">💡 Hint <span id="hint-count">(3)</span></button>
+      <button id="btn-pause">⏸ Pause</button>
+      <button id="btn-restart">↺ Restart scene</button>
+      <button id="btn-sound">🔊 Sound on</button>
+    </div>
+  </footer>
+  <p id="help">Mouse: click either picture where it changes. Keyboard: arrows move the brass reticle, <kbd>Tab</kbd> switches picture, <kbd>Enter</kbd> marks, <kbd>H</kbd> hint, <kbd>P</kbd> pause. A wrong click costs 25 points and adds 5 seconds.</p>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
